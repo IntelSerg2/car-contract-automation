@@ -1,0 +1,48 @@
+# Core dependencies
+anthropic==0.28.0
+
+# Vision & OCR
+pillow==10.1.0
+pytesseract==0.3.10
+google-cloud-vision==3.4.4
+
+# Document Processing
+python-docx==0.8.11
+reportlab==4.0.9
+PyPDF2==4.0.1
+
+# Data Validation & Parsing
+pydantic==2.5.0
+python-dateutil==2.8.2
+
+# Web & API
+aiohttp==3.9.1
+requests==2.31.0
+fastapi==0.109.0
+uvicorn==0.27.0
+
+# UI & CLI
+streamlit==1.28.1
+click==8.1.7
+
+# Logging & Monitoring
+python-logging==0.5.1.2
+
+# Testing
+pytest==7.4.3
+pytest-asyncio==0.21.1
+pytest-mock==3.12.0
+pytest-cov==4.1.0
+
+# Development
+black==23.12.0
+flake8==6.1.0
+mypy==1.7.1
+pre-commit==3.5.0
+
+# Configuration
+python-dotenv==1.0.0
+
+# Database (опционально для логирования)
+sqlalchemy==2.0.23
+alembic==1.13.0
