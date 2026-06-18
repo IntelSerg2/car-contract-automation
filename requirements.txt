@@ -26,7 +26,7 @@ streamlit==1.28.1
 click==8.1.7
 
 # Logging & Monitoring
-python-logging==0.5.1.2
+# (логирование — через стандартный модуль logging, отдельный пакет не нужен)
 
 # Testing
 pytest==7.4.3
