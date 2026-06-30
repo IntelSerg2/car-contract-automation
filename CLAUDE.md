@@ -15,26 +15,32 @@ Guidance for Claude Code (and other AI agents) working in this repository.
 
 ## Текущее состояние (важно)
 
-Реализованы Фазы 2, 4, 5 и валидатор из Фазы 3. Pipeline целиком собран и
-покрыт тестами (30 тестов, моки Claude — без сетевых вызовов).
+Реализованы Фазы 2–5 целиком. Все шесть агентов + оркестратор + Streamlit UI
+готовы и покрыты тестами (37 тестов, моки Claude — без сетевых вызовов).
 
-| Готово | Не готово (заглушки/`NotImplementedError`) |
-|--------|---------------------------------------------|
-| `models/contract_data.py` — Pydantic-модели (ConfigDict) | `agents/reviewer_agent.py` |
-| `config/settings.py` — конфиг из `.env` + UTF-8 вывод | `ui/streamlit_app.py` (заглушка) |
-| `config/validators.py` — бизнес-правила | |
-| `agents/ocr_agent.py` — Claude Vision, инъекция клиента | |
-| `agents/parser_agent.py` — LLM-парсинг -> ContractData | |
-| `agents/validator_agent.py` — Pydantic + бизнес-правила | |
-| `agents/filler_agent.py` — заполнение DOCX-шаблона | |
-| `agents/exporter_agent.py` — DOCX (+ PDF best-effort) | |
-| `templates/build_template.py` + `contract_template.docx` | |
-| `orchestrator/main.py` — async pipeline, инъекция агентов | |
-| `tests/` — 30 тестов (юнит + интеграция), все зелёные | |
+| Компонент | Состояние |
+|-----------|-----------|
+| `models/contract_data.py` — Pydantic-модели (ConfigDict) | ✅ |
+| `config/settings.py` — конфиг из `.env` + UTF-8 вывод | ✅ |
+| `config/validators.py` — бизнес-правила | ✅ |
+| `agents/ocr_agent.py` — Claude Vision, инъекция клиента | ✅ |
+| `agents/parser_agent.py` — LLM-парсинг -> ContractData | ✅ |
+| `agents/validator_agent.py` — Pydantic + бизнес-правила | ✅ |
+| `agents/reviewer_agent.py` — логика ручного ревью | ✅ |
+| `agents/filler_agent.py` — заполнение DOCX-шаблона | ✅ |
+| `agents/exporter_agent.py` — DOCX (+ PDF best-effort) | ✅ |
+| `templates/build_template.py` + `contract_template.docx` | ✅ |
+| `orchestrator/main.py` — async pipeline, инъекция агентов | ✅ |
+| `ui/streamlit_app.py` — UI ревью и генерации | ✅ |
+| `tests/` — 37 тестов (юнит + интеграция), все зелёные | ✅ |
 
-**Ближайший шаг — Фаза 3 (остаток): `ReviewerAgent` и Streamlit UI**
-(`ui/streamlit_app.py`). PDF-экспорт сейчас best-effort: реальную конвертацию
-включает установка `docx2pdf`/`reportlab` (см. опциональный блок requirements).
+**Открытые задачи (Фаза 6 и доводка):**
+- PDF-экспорт пока best-effort: реальную конвертацию включает установка
+  `docx2pdf`/`reportlab` (опциональный блок `requirements.txt`).
+- Реальные прогоны OCR/Parser требуют валидного `ANTHROPIC_API_KEY` в `.env`
+  (в тестах Claude замокан, ключ-плейсхолдер достаточен).
+- CI: `.github/workflows/tests.yml` гоняет pytest на Python 3.14.
+- Не реализовано из Roadmap: REST API, БД истории, e-подпись.
 
 ### Окружение разработки
 

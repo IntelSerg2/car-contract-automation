@@ -186,33 +186,34 @@ print(f"Errors: {result.errors}")
 - [x] Созданы конфигурация
 
 ### ФАЗА 2: OCR + PARSER
-- [ ] Реализован OCRAgent
-- [ ] Реализован ParserAgent
-- [ ] Написаны юнит-тесты для OCR
-- [ ] Написаны юнит-тесты для Parser
-- [ ] Подготовлены примеры данных
+- [x] Реализован OCRAgent
+- [x] Реализован ParserAgent
+- [x] Написаны юнит-тесты для OCR
+- [x] Написаны юнит-тесты для Parser
+- [ ] Подготовлены примеры данных (реальные сканы)
 
 ### ФАЗА 3: VALIDATOR + REVIEWER
-- [ ] Реализован ValidatorAgent
-- [ ] Реализован ReviewerAgent (Streamlit UI)
-- [ ] Протестирован UI
-- [ ] Написаны тесты валидации
+- [x] Реализован ValidatorAgent
+- [x] Реализован ReviewerAgent (логика) + Streamlit UI
+- [x] Протестирован UI (хелперы + smoke-рендер AppTest)
+- [x] Написаны тесты валидации
 
 ### ФАЗА 4: FILLER + EXPORTER
-- [ ] Реализован FillerAgent
-- [ ] Реализован ExporterAgent (DOCX)
-- [ ] Реализован PDF export
-- [ ] Протестирована генерация документов
+- [x] Реализован FillerAgent
+- [x] Реализован ExporterAgent (DOCX)
+- [~] PDF export (best-effort; нужна установка docx2pdf/reportlab)
+- [x] Протестирована генерация документов
 
 ### ФАЗА 5: ИНТЕГРАЦИЯ
-- [ ] Реализован Orchestrator
-- [ ] Интеграционные тесты
-- [ ] Полный end-to-end тест
+- [x] Реализован Orchestrator
+- [x] Интеграционные тесты
+- [~] Полный end-to-end тест (на моках; живой прогон требует API-ключа)
 
 ### ФАЗА 6: ДОКУМЕНТИРОВАНИЕ
-- [ ] README написан
+- [x] README написан
 - [ ] API документирован
 - [ ] Примеры использования
+- [x] CI (GitHub Actions, pytest на Python 3.14)
 - [ ] Deployment готов
 
 ---
