@@ -2,7 +2,7 @@
 Pydantic модели для структурирования данных договора
 """
 
-from pydantic import BaseModel, Field, field_validator
+from pydantic import BaseModel, ConfigDict, Field, field_validator
 from datetime import date
 from typing import Optional, List
 
@@ -39,8 +39,8 @@ class PassportData(BaseModel):
             raise ValueError('Дата выдачи не может быть в будущем')
         return v
     
-    class Config:
-        json_schema_extra = {
+    model_config = ConfigDict(
+        json_schema_extra={
             "example": {
                 "name": "Иванов Иван Иванович",
                 "passport_series": "1234",
@@ -49,6 +49,7 @@ class PassportData(BaseModel):
                 "issue_date": "2015-03-20"
             }
         }
+    )
 
 
 class AutoData(BaseModel):
@@ -77,8 +78,8 @@ class AutoData(BaseModel):
             raise ValueError('Неверный год выпуска')
         return v
     
-    class Config:
-        json_schema_extra = {
+    model_config = ConfigDict(
+        json_schema_extra={
             "example": {
                 "brand": "Toyota",
                 "model": "Camry",
@@ -88,6 +89,7 @@ class AutoData(BaseModel):
                 "color": "Чёрный"
             }
         }
+    )
 
 
 class ContractData(BaseModel):
@@ -107,8 +109,8 @@ class ContractData(BaseModel):
             raise ValueError('Дата договора не может быть в будущем')
         return v
     
-    class Config:
-        json_schema_extra = {
+    model_config = ConfigDict(
+        json_schema_extra={
             "example": {
                 "seller": {
                     "name": "Иванов Иван Иванович",
@@ -138,6 +140,7 @@ class ContractData(BaseModel):
                 "payment_method": "наличные"
             }
         }
+    )
 
 
 # ============================================
