@@ -15,24 +15,37 @@ Guidance for Claude Code (and other AI agents) working in this repository.
 
 ## Текущее состояние (важно)
 
-Проект на **ранней стадии**. Несмотря на оптимистичные галочки в `README.md` и
-`docs/DEVELOPMENT_PLAN.md`, реально готова только **Фаза 1 (каркас)**:
+Реализованы Фазы 2, 4, 5 и валидатор из Фазы 3. Pipeline целиком собран и
+покрыт тестами (30 тестов, моки Claude — без сетевых вызовов).
 
 | Готово | Не готово (заглушки/`NotImplementedError`) |
 |--------|---------------------------------------------|
-| `models/contract_data.py` — Pydantic-модели | `agents/ocr_agent.py` |
-| `config/settings.py` — конфигурация из `.env` | `agents/parser_agent.py` |
-| Структура пакетов, `requirements.txt` | `agents/validator_agent.py` |
-| | `agents/reviewer_agent.py` |
-| | `agents/filler_agent.py` |
-| | `agents/exporter_agent.py` |
-| | `orchestrator/main.py` (есть каркас, pipeline = TODO) |
-| | `ui/streamlit_app.py` (заглушка) |
-| | тесты в `tests/` (только заглушки) |
+| `models/contract_data.py` — Pydantic-модели (ConfigDict) | `agents/reviewer_agent.py` |
+| `config/settings.py` — конфиг из `.env` + UTF-8 вывод | `ui/streamlit_app.py` (заглушка) |
+| `config/validators.py` — бизнес-правила | |
+| `agents/ocr_agent.py` — Claude Vision, инъекция клиента | |
+| `agents/parser_agent.py` — LLM-парсинг -> ContractData | |
+| `agents/validator_agent.py` — Pydantic + бизнес-правила | |
+| `agents/filler_agent.py` — заполнение DOCX-шаблона | |
+| `agents/exporter_agent.py` — DOCX (+ PDF best-effort) | |
+| `templates/build_template.py` + `contract_template.docx` | |
+| `orchestrator/main.py` — async pipeline, инъекция агентов | |
+| `tests/` — 30 тестов (юнит + интеграция), все зелёные | |
 
-**Ближайший шаг по плану — Фаза 2: реализация `OCRAgent` и `ParserAgent`** (см.
-`docs/DEVELOPMENT_PLAN.md`). Порядок разработки агентов:
-OCR → Parser → Validator → Reviewer(UI) → Filler → Exporter → Orchestrator.
+**Ближайший шаг — Фаза 3 (остаток): `ReviewerAgent` и Streamlit UI**
+(`ui/streamlit_app.py`). PDF-экспорт сейчас best-effort: реальную конвертацию
+включает установка `docx2pdf`/`reportlab` (см. опциональный блок requirements).
+
+### Окружение разработки
+
+- venv: `py -3.14 -m venv venv`; активировать `venv\Scripts\Activate.ps1`.
+- Зависимости ядра обновлены под Python 3.14 (`anthropic 0.115`, `pydantic 2.13`,
+  `python-docx 1.2`); тяжёлые/необязательные вынесены в опциональный блок
+  `requirements.txt`.
+- `.env` (gitignored) обязателен для импорта пакета. Для тестов достаточно
+  плейсхолдер-ключа: реальные вызовы Claude замоканы.
+- Тесты: `venv\Scripts\python.exe -m pytest tests/ -q` (конфиг — `pytest.ini`,
+  `pythonpath=.`, `asyncio_mode=auto`).
 
 ## Архитектура
 
@@ -104,10 +117,11 @@ mypy .
   (он сам подхватит `ANTHROPIC_API_KEY`), не передавай ключ строкой в коде.
 - Парси `input`/JSON из ответов через `json.loads`, не сравнивай сырые строки.
 
-⚠️ Текущий пин `anthropic==0.28.0` в `requirements.txt` старый и **не
-поддерживает** `messages.parse()` / адаптивное мышление / актуальные модели.
-Перед реализацией агентов обнови SDK до свежей версии (и согласуй это с
-владельцем проекта).
+✅ SDK обновлён до `anthropic==0.115.0` (поддерживает актуальные модели и
+vision). `OCRAgent`/`ParserAgent` принимают `client` в конструкторе (DI):
+по умолчанию `anthropic.Anthropic()`, в тестах — мок. `ParserAgent` сейчас
+извлекает JSON через `messages.create` + `json.loads` с последующей валидацией
+`ContractData`; при желании можно перейти на нативный structured output.
 
 ## Конвенции
 
