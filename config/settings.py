@@ -3,11 +3,20 @@
 """
 
 import os
+import sys
 from pathlib import Path
 from dotenv import load_dotenv
 
 # Загрузить .env файл
 load_dotenv()
+
+# На Windows консоль по умолчанию использует cp1251, из-за чего русский текст и
+# emoji в логах/выводе падают с UnicodeEncodeError. Принудительно включаем UTF-8.
+for _stream in (sys.stdout, sys.stderr):
+    try:
+        _stream.reconfigure(encoding="utf-8")
+    except (AttributeError, ValueError):
+        pass
 
 # ============================================
 # Основные пути

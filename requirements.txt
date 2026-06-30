@@ -1,48 +1,55 @@
-# Core dependencies
-anthropic==0.28.0
+# ============================================================
+# ЯДРО (обязательно) — проверено на Python 3.14
+# ============================================================
 
-# Vision & OCR
-pillow==10.1.0
-pytesseract==0.3.10
-google-cloud-vision==3.4.4
+# Claude API (vision для OCR, structured output для парсинга)
+anthropic==0.115.0
 
-# Document Processing
-python-docx==0.8.11
-reportlab==4.0.9
-PyPDF2==4.0.1
+# Данные и валидация
+pydantic==2.13.4
+python-dateutil==2.9.0.post0
 
-# Data Validation & Parsing
-pydantic==2.5.0
-python-dateutil==2.8.2
+# Работа с DOCX
+python-docx==1.2.0
 
-# Web & API
-aiohttp==3.9.1
-requests==2.31.0
-fastapi==0.109.0
-uvicorn==0.27.0
+# Изображения (подготовка сканов для OCR)
+pillow==12.2.0
 
-# UI & CLI
-streamlit==1.28.1
-click==8.1.7
+# Конфигурация
+python-dotenv==1.2.2
 
-# Logging & Monitoring
-# (логирование — через стандартный модуль logging, отдельный пакет не нужен)
+# Тесты
+pytest==9.1.1
+pytest-asyncio==1.4.0
+pytest-mock==3.15.1
+pytest-cov==7.1.0
 
-# Testing
-pytest==7.4.3
-pytest-asyncio==0.21.1
-pytest-mock==3.12.0
-pytest-cov==4.1.0
+# ============================================================
+# ОПЦИОНАЛЬНО — устанавливать по мере необходимости.
+# Версии не пинуем жёстко: часть пакетов пока не имеет колёс под
+# Python 3.14, ставьте актуальные при подключении соответствующей фичи.
+# ============================================================
 
-# Development
-black==23.12.0
-flake8==6.1.0
-mypy==1.7.1
-pre-commit==3.5.0
+# Веб-интерфейс ревью (Фаза 3):
+# streamlit
 
-# Configuration
-python-dotenv==1.0.0
+# Экспорт в PDF (Фаза 4) — один из вариантов:
+# reportlab
+# docx2pdf            # Windows/Word; конвертация DOCX->PDF
 
-# Database (опционально для логирования)
-sqlalchemy==2.0.23
-alembic==1.13.0
+# Альтернативный OCR (если не использовать Claude Vision):
+# pytesseract
+# google-cloud-vision
+
+# REST API (Roadmap v1.1):
+# fastapi
+# uvicorn
+
+# История документов в БД (Roadmap v1.1):
+# sqlalchemy
+# alembic
+
+# Линт/типизация (dev):
+# black
+# flake8
+# mypy
